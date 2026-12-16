@@ -1,0 +1,24 @@
+# POSIX login environment for sshpod workspaces.
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+    mise_shims="$HOME/.local/share/mise/shims"
+    case ":${PATH:-}:" in
+        *":$mise_shims:"*) ;;
+        *) PATH="$mise_shims${PATH:+:$PATH}" ;;
+    esac
+    unset mise_shims
+fi
+case ":${PATH:-}:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) PATH="$HOME/.local/bin${PATH:+:$PATH}" ;;
+esac
+export PATH
+
+case $- in
+    *i*)
+        if [ -n "${SSHPOD_WORKSPACE_FOLDER:-}" ] &&
+            [ -d "$SSHPOD_WORKSPACE_FOLDER" ] &&
+            { [ "${PWD:-}" = / ] || [ "${PWD:-}" = "$HOME" ]; }; then
+            CDPATH='' cd -- "$SSHPOD_WORKSPACE_FOLDER" || :
+        fi
+        ;;
+esac

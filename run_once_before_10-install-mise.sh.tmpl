@@ -1,0 +1,16 @@
+#!/bin/sh
+
+user_bin_dir="$HOME/.local/bin"
+export PATH="$user_bin_dir${PATH:+:$PATH}"
+
+if command -v mise >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1; then
+  exit 0
+fi
+
+if ! mkdir -p "$user_bin_dir" ||
+    ! installer=$(curl -fsSL --connect-timeout 10 --max-time 30 https://mise.run) ||
+    [ -z "$installer" ] ||
+    ! /bin/sh -c "$installer"; then
+  printf '%s\n' 'Mise installation failed. Continuing without mise.' >&2
+fi
+exit 0

@@ -1,0 +1,48 @@
+[init]
+    defaultBranch = main
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[pull]
+    ff = only
+
+[fetch]
+    prune = true
+    pruneTags = true
+
+[core]
+    excludesfile = ~/.gitignore_global
+
+[color]
+    ui = auto
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    sort = version:refname
+
+[diff]
+    algorithm = histogram
+    colorMoved = plain
+    mnemonicPrefix = true
+    renames = true
+
+[merge]
+    conflictstyle = diff3
+
+[rerere]
+    enabled = true
+
+[alias]
+    br = branch
+    ci = commit
+    co = checkout
+    st = status --short --branch
+    sw = switch
+    unstage = reset HEAD --
+    last = log -1 HEAD --stat
+    lg = log --graph --decorate --oneline --all
+    diffpull = !git fetch && git diff HEAD..@{u}

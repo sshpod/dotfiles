@@ -1,0 +1,8 @@
+bootstrap
+install.sh
+setup.sh
+LICENSE
+README.md
+{{- if ne .chezmoi.os "linux" }}
+.zshrc.d
+{{- end }}

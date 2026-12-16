@@ -1,0 +1,16 @@
+#!/bin/sh
+
+export PATH="$HOME/.local/bin${PATH:+:$PATH}"
+
+if ! command -v mise >/dev/null 2>&1; then
+  exit 0
+fi
+
+if [ -z "${MISE_CONFIG_FILE:-}" ] &&
+    [ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/mise/config.toml" ] &&
+    [ ! -f ./mise.toml ] && [ ! -f ./.mise.toml ]; then
+  exit 0
+fi
+
+mise install || printf '%s\n' 'Mise could not install all configured tools. Continuing.' >&2
+exit 0

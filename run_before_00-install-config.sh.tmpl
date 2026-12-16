@@ -1,0 +1,5 @@
+#!/bin/sh
+# Keep Git and SSH out of chezmoi's file replacement so their safeguards apply
+# even when using chezmoi init --apply --force directly.
+exec /bin/sh '{{ .chezmoi.sourceDir | replace "'" "'\"'\"'" }}/bootstrap/install-config.sh' \
+    '{{ .chezmoi.destDir | replace "'" "'\"'\"'" }}'
