@@ -1,0 +1,21 @@
+#!/bin/sh
+# Pre-download and compile zinit plugins so the first interactive SSH session
+# opens directly with the Slick prompt and syntax highlighting ready.
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims${PATH:+:$PATH}"
+
+if ! command -v zsh >/dev/null 2>&1 || [ ! -f "$HOME/.zshrc" ]; then
+  exit 0
+fi
+
+zinit_root="${XDG_DATA_HOME:-$HOME/.local/share}/zinit"
+if [ ! -f "$zinit_root/zinit.git/zinit.zsh" ]; then
+  exit 0
+fi
+
+if [ ! -d "$zinit_root/plugins/nbari---slick" ] ||
+    [ ! -d "$zinit_root/plugins/zsh-users---zsh-syntax-highlighting" ]; then
+  zsh -i -c 'exit 0' >/dev/null 2>&1 || :
+  zsh -i -c 'exit 0' >/dev/null 2>&1 || :
+fi
+
+exit 0
