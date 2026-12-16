@@ -1,9 +1,14 @@
 #!/bin/sh
 
-export PATH="$HOME/.local/bin${PATH:+:$PATH}"
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims${PATH:+:$PATH}"
 
 if ! command -v mise >/dev/null 2>&1; then
   exit 0
+fi
+
+if command -v zsh >/dev/null 2>&1 && ! command -v slick >/dev/null 2>&1; then
+  mise use -g "github:nbari/slick@latest" ||
+    printf '%s\n' 'Mise could not install slick. Continuing.' >&2
 fi
 
 if [ -z "${MISE_CONFIG_FILE:-}" ] &&
